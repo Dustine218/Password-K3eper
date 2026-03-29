@@ -1,39 +1,35 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title> Dashboard</title>
+<title>Dashboard</title>
 <link rel="stylesheet" href="index.css">
 </head>
 
 <body>
 
 <div class="sidebar">
-    <h2> 🏠︎ Dashboard</h2>
+    <h2> Hermes</h2>
 
     <ul>
-        <li class="active" onclick="showPage('home', this)">🏠︎ Home</li>
-        <li onclick="showPage('dashboard', this)">Dashboard</li>     <!-- Dashboard ou pas et voir Message (contact me or not) et mettre le search ⌕ -->
-        <li onclick="showPage('pwned', this)">⚠️ Been Pwned</li>
-        <li onclick="showPage('sentence', this)">🔒 key sentence</li>
-        <li onclick="showPage('messages', this)">Messages</li>
-        <li onclick="showPage('settings', this)">⚙️ Settings</li>
-
+        <li class="active"><a href="index.html">🏠︎ Home</a></li>
+        <li><a href="index.html">Dashboard</a></li>
+        <li><a href="pwned.html">⚠️ Been Pwned</a></li>
+        <li><a href="sentence.html">🔒 key sentence</a></li>
+        <li><a href="messages.html">Messages</a></li>
+        <li><a href="settings.html">⚙️ Settings</a></li>
     </ul>
 
-    <!-- profil + changer nom-->
     <div class="user">
         <img src="https://cdn.sortiraparis.com/images/80/69688/1077116-haikyu-la-guerre-des-poubelles-un-duel-epique-sur-le-terrain-de-volley-ball.jpg" alt="">
         <div>
-            <p>Dustine</p> 
+            <p>Dustine</p>
             <span>Pro Member/ VIP</span>
         </div>
     </div>
 </div>
 
 <div class="main">
-
-    <!-- DASHBOARD -->
     <div id="dashboard" class="page active">
         <div class="cards">
             <div class="card">
@@ -68,49 +64,7 @@
             </div>
         </div>
     </div>
-
-    <!-- AUTRES PAGES -->
-    <div id="pwned" class="page"><h1>Have I Been Pwned</h1></div>
-        <div id="dashboard" class="page active">
-        <div class="content">
-            <div class="chart">
-                <h3>Sales Chart</h3>
-                <div class="graph"></div>
-            </div>
-        </div>
-        </div>
-
-
-    <div id="sentence" class="page"><h1>Key sentence</h1></div>
-        <div id="dashboard" class="page active">
-        <div class="cards">
-            <div class="card">
-                <h3>SEARCH</h3>
-                <p>Entrez une phrase clé</p>
-            </div>
-        
-
-        <div class="cards">
-            <div class="card">
-                <h3>+</h3>
-
-            </div>
-            </div>
-    <div id="messages" class="page"><h1>Messages Page</h1></div>
-    
-    <div id="settings" class="page"><h1>Settings Page</h1></div>
-
 </div>
-
-<script>
-function showPage(pageId, element) {
-    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    document.getElementById(pageId).classList.add('active');
-
-    document.querySelectorAll('.sidebar li').forEach(li => li.classList.remove('active'));
-    element.classList.add('active');
-}
-</script>
 
 </body>
 </html>

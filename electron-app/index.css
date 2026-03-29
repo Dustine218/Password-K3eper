@@ -99,13 +99,16 @@ body {
 }
 
 /* NAV CONTENT */
-.page {
-    display: none;
-}
-
-.page.active {
+.sidebar ul li a {
+    color: inherit;
+    text-decoration: none;
     display: block;
 }
+
+.sidebar ul li.active a {
+    color: white;
+}
+
 .sidebar {
     width: 220px;
     background: #111827;
