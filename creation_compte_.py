@@ -2,6 +2,13 @@ import random
 import string
 import time
 
+try:
+    import tkinter as tk
+    from tkinter import messagebox
+    TK_AVAILABLE = True
+except ImportError:
+    TK_AVAILABLE = False
+
 
 
 def profil(): # Création du compte utilisateur (mail + mdp + phrase secrète)
@@ -99,5 +106,33 @@ def generate_username(prenoms, longueur_chiffres=2):
 
 
 
-phrase_securité = input("Entrez une phrase qui vous servira de connexion à chaque lancement du programme (ne l'oubliez pas 😉): ")
+phrase_securité = None
 base_donnees = []
+
+
+def print_start_text():
+    print("\n" + "=" * 40)
+    print("   BIENVENUE DANS PASSWORD-K3EPER")
+    print("   Le programme démarre...")
+    print("=" * 40 + "\n")
+
+
+def show_start_popup():
+    if TK_AVAILABLE:
+        root = tk.Tk()
+        root.withdraw()
+        messagebox.showinfo("Password-K3eper", "Bienvenue !\nLe programme démarre.")
+        root.destroy()
+    else:
+        print_start_text()
+
+
+def main():
+    show_start_popup()
+    global phrase_securité, base_donnees
+    phrase_securité = input("Entrez une phrase qui vous servira de connexion à chaque lancement du programme (ne l'oubliez pas 😉): ")
+    base_donnees = []
+
+
+if __name__ == "__main__":
+    main()

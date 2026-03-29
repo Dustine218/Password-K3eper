@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title> Dashboard</title>
+
+<a href="../electron-app/index.css"></a>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2> 🏠︎ Dashboard</h2>
+
+    <ul>
+        <li class="active" onclick="showPage('home', this)">Home</li>
+        <li onclick="showPage('dashboard', this)">Dashboard</li>
+        <li onclick="showPage('analytics', this)">Analytics</li>
+        <li onclick="showPage('tasks', this)">Tasks</li>
+        <li onclick="showPage('messages', this)">Messages</li>
+        <li onclick="showPage('settings', this)">Settings</li>
+    </ul>
+
+    <!-- profil + changer nom-->
+    <div class="user">
+        <img src="https://cdn.sortiraparis.com/images/80/69688/1077116-haikyu-la-guerre-des-poubelles-un-duel-epique-sur-le-terrain-de-volley-ball.jpg" alt="">
+        <div>
+            <p>Alex Carter</p> 
+            <span>Pro Member</span>
+        </div>
+    </div>
+</div>
+
+<div class="main">
+
+    <!-- DASHBOARD -->
+    <div id="dashboard" class="page active">
+        <div class="cards">
+            <div class="card">
+                <h3>Users</h3>
+                <p>8,450</p>
+            </div>
+            <div class="card">
+                <h3>Revenue</h3>
+                <p>$12,750</p>
+            </div>
+            <div class="card">
+                <h3>Tasks</h3>
+                <p>5 / 8</p>
+            </div>
+            <div class="card">
+                <h3>Alerts</h3>
+                <p>3</p>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="chart">
+                <h3>Sales Chart</h3>
+                <div class="graph"></div>
+            </div>
+
+            <div class="activity">
+                <h3>Recent Activity</h3>
+                <p>New order received</p>
+                <p>Task completed</p>
+                <p>Server updated</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- AUTRES PAGES -->
+    <div id="analytics" class="page"><h1>Analytics Page</h1></div>
+    <div id="tasks" class="page"><h1>Tasks Page</h1></div>
+    <div id="messages" class="page"><h1>Messages Page</h1></div>
+    <div id="settings" class="page"><h1>Settings Page</h1></div>
+
+</div>
+
+<script>
+function showPage(pageId, element) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+
+    document.querySelectorAll('.sidebar li').forEach(li => li.classList.remove('active'));
+    element.classList.add('active');
+}
+</script>
+
+</body>
+</html>

@@ -17,3 +17,14 @@
             Different compte, aucun mdp partagé entre
     Donner accés à certains
 
+# Electron
+
+Un prototype Electron est disponible dans le dossier `electron-app`.
+
+Pour lancer l’interface Electron :
+1. Ouvre un terminal dans `electron-app`
+2. Exécute `npm install`
+3. Ensuite `npm start`
+
+Cette app représente le front hors Python. Plus tard, on pourra connecter Electron à ton backend Python via une API locale ou un fichier de données.
+

@@ -1,0 +1,161 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial;
+}
+
+body {
+    display: flex;
+    height: 100vh;
+    background: #0D0F1A;
+    color: #E5E7EB;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 220px;
+    background: #111827;
+    padding: 20px;
+}
+
+.sidebar h2 {
+    margin-bottom: 30px;
+    color: #3B82F6;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar li {
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    color: #9CA3AF;
+    transition: 0.3s;
+}
+
+.sidebar li:hover {
+    background: #1F2937;
+    color: white;
+}
+
+.sidebar li.active {
+    background: linear-gradient(90deg, #3B82F6, #8B5CF6);
+    color: white;
+}
+
+/* MAIN */
+.main {
+    flex: 1;
+    padding: 20px;
+}
+
+/* CARDS */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.card {
+    background: #1F2937;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 10px rgba(59,130,246,0.2);
+}
+
+.card h3 {
+    color: #9CA3AF;
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* CONTENT */
+.content {
+    display: flex;
+    gap: 20px;
+}
+
+.chart, .activity {
+    flex: 1;
+    background: #1E293B;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+/* FAKE GRAPH */
+.graph {
+    height: 150px;
+    background: linear-gradient(to top, #2563EB, transparent);
+    border-radius: 10px;
+}
+
+/* NAV CONTENT */
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+.sidebar {
+    width: 220px;
+    background: #111827;
+    padding: 20px;
+    position: relative; /* IMPORTANT */
+    height: 100vh;
+}
+
+
+
+/* PROFIL BAS GAUCHE */
+.user {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px;
+    border-radius: 10px;
+    background: #1F2937;
+
+    transition: 0.3s;
+
+    backdrop-filter: blur(10px);
+    border: 1px solid #2D3748;
+}
+
+
+.user:hover {
+    box-shadow: 0 0 10px rgba(59,130,246,0.4);
+}
+
+/* IMAGE */
+.user img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid #3B82F6;
+}
+
+/* TEXTE */
+.user p {
+    font-size: 14px;
+}
+
+.user span {
+    font-size: 12px;
+    color: #6B7280;
+}
