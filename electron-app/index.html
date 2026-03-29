@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title> Dashboard</title>
-
-<a href="../electron-app/index.css"></a>
+<link rel="stylesheet" href="index.css">
 </head>
 
 <body>
@@ -13,20 +12,21 @@
     <h2> 🏠︎ Dashboard</h2>
 
     <ul>
-        <li class="active" onclick="showPage('home', this)">Home</li>
-        <li onclick="showPage('dashboard', this)">Dashboard</li>
-        <li onclick="showPage('analytics', this)">Analytics</li>
-        <li onclick="showPage('tasks', this)">Tasks</li>
+        <li class="active" onclick="showPage('home', this)">🏠︎ Home</li>
+        <li onclick="showPage('dashboard', this)">Dashboard</li>     <!-- Dashboard ou pas et voir Message (contact me or not) et mettre le search ⌕ -->
+        <li onclick="showPage('pwned', this)">⚠️ Been Pwned</li>
+        <li onclick="showPage('sentence', this)">🔒 key sentence</li>
         <li onclick="showPage('messages', this)">Messages</li>
-        <li onclick="showPage('settings', this)">Settings</li>
+        <li onclick="showPage('settings', this)">⚙️ Settings</li>
+
     </ul>
 
     <!-- profil + changer nom-->
     <div class="user">
         <img src="https://cdn.sortiraparis.com/images/80/69688/1077116-haikyu-la-guerre-des-poubelles-un-duel-epique-sur-le-terrain-de-volley-ball.jpg" alt="">
         <div>
-            <p>Alex Carter</p> 
-            <span>Pro Member</span>
+            <p>Dustine</p> 
+            <span>Pro Member/ VIP</span>
         </div>
     </div>
 </div>
@@ -70,9 +70,34 @@
     </div>
 
     <!-- AUTRES PAGES -->
-    <div id="analytics" class="page"><h1>Analytics Page</h1></div>
-    <div id="tasks" class="page"><h1>Tasks Page</h1></div>
+    <div id="pwned" class="page"><h1>Have I Been Pwned</h1></div>
+        <div id="dashboard" class="page active">
+        <div class="content">
+            <div class="chart">
+                <h3>Sales Chart</h3>
+                <div class="graph"></div>
+            </div>
+        </div>
+        </div>
+
+
+    <div id="sentence" class="page"><h1>Key sentence</h1></div>
+        <div id="dashboard" class="page active">
+        <div class="cards">
+            <div class="card">
+                <h3>SEARCH</h3>
+                <p>Entrez une phrase clé</p>
+            </div>
+        
+
+        <div class="cards">
+            <div class="card">
+                <h3>+</h3>
+
+            </div>
+            </div>
     <div id="messages" class="page"><h1>Messages Page</h1></div>
+    
     <div id="settings" class="page"><h1>Settings Page</h1></div>
 
 </div>
