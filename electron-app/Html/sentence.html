@@ -4,9 +4,15 @@
 <meta charset="UTF-8">
 <title>Key sentence</title>
 <link rel="stylesheet" href="/electron-app/Css/index.css">
+<style>
+body {
+    display: none;
+}
+</style>
 </head>
 
 <body>
+    
 
 <div class="sidebar">
     <h2>Hermes</h2>
@@ -14,7 +20,7 @@
     <ul>
         <li><a href="index.html">🏠︎ Home</a></li>
         <li><a href="index.html">Dashboard</a></li>
-        <li><a href="pwned.html">⚠️ Been Pwned</a></li>
+        <li><a href="pwned.html">⚠️ Been Leaked</a></li>
         <li class="active"><a href="sentence.html">🔒 key sentence</a></li>
         <li><a href="messages.html">Messages</a></li>
         <li><a href="settings.html">⚙️ Settings</a></li>
@@ -31,20 +37,105 @@
 
 <div class="main">
     <div class="page active">
-        <h1>Key sentence</h1>
-        <p>Page dédiée à vos phrases clés. Chaque section est maintenant sur une page séparée.</p>
-        <div class="cards">
+      
+        <h2><center>Passphrase</center></h2>
+        <br><br>
+        <h4>Qu'est-ce qu'une phrase de passe ?</h4>
+        <br><br>
+        <p>
+            Une phrase de passe est une suite de mots plus longue qu'un mot de passe traditionnel, 
+            utilisée pour sécuriser l'accès à des comptes ou systèmes informatiques. Contrairement 
+            aux mots de passe courts composés de caractères complexes, les phrases de passe sont 
+            plus faciles à mémoriser tout en étant plus difficiles à pirater par force brute.
+        </p>
+        <br>
+        <p>
+            Les mots de passe faibles représentent souvent le principal point de vulnérabilité en 
+            cybersécurité. Lorsqu'ils sont compromis, les conséquences peuvent être graves : vol 
+            d'identité, fraude financière, chantage ou atteinte à la réputation pour les individus, 
+            et pertes de données, extorsion ou interruption d'activité pour les organisations.
+        </p>
+        <br>
+        <p>
+            Malgré les recommandations des experts, de nombreux utilisateurs continuent de choisir 
+            des mots de passe simples, souvent parce que les mots de passe complexes sont difficiles 
+            à retenir et à gérer. Les phrases de passe apparaissent donc comme une solution plus 
+            pratique et plus sûre, offrant une meilleure protection tout en restant faciles à mémoriser.
+        </p>
+        <br><br>
+        <h4>Est ce que ma "passphrase" est forte ?</h4>
+        <br><br>
+        <p>
+            Une phrase de passe forte repose principalement sur sa longueur, avec au moins 15 caractères pour mieux résister aux attaques par 
+            force brute. Elle peut être renforcée par l'utilisation de majuscules, minuscules, chiffres et symboles, mais reste plus facile 
+            à mémoriser qu'un mot de passe complexe, car elle est composée de mots ou d'une phrase simple. Ainsi, une phrase longue, légèrement 
+            complexe et facile à retenir offre une meilleure sécurité.
+        </p>
+
+
+
+        <div class="container">
             <div class="card">
-                <h3>Phrase</h3>
-                <p>Écrire ici votre mot clé.</p>
+
+                <h2>Générateur de phrases de passe</h2>
+                <p>Générez des phrases robustes</p>
+
+                <label id="wordsLabel">10 mots</label>
+                <input type="range" min="3" max="15" value="10" class="slider" id="wordSlider">
+
+                <div class="option">
+                    <label>Majuscules</label>
+                    <input type="checkbox" id="uppercase" checked>
+                </div>
+                
+                <div class="option">
+                    <label>Chiffres</label>
+                    <input type="checkbox" id="numbers" checked>
+                </div>
+
+                <label>Séparateurs</label>
+
+                <select id="separator">
+                    <option value="-">Tirets</option>
+                    <option value=" ">Espaces</option>
+                    <option value=".">Points</option>
+                    <option value="_">Underscore</option>
+                </select>
+
             </div>
+
+
+
             <div class="card">
-                <h3>Statut</h3>
-                <p>Résultat prêt.</p>
+
+                <div class="result" id="result">
+                    Cliquez sur générer
+                    <button class="copy" onclick="copyPass()">Copier</button>
+                </div>
+
+                <button class="btn" onclick="generate()">
+                    Générer à nouveau
+                </button>
+
+            </div>
+
+
+            <div class="card security">
+
+                <h3>Niveau de sécurité</h3>
+
+                <div class="gauge">
+                    <div class="level" id="level">Fort</div>
+                </div>
+
+                <p id="time">des milliers d'années pour pirater</p>
+
             </div>
         </div>
     </div>
 </div>
+
+<script src="../Js/sentence.js"></script>
 
 </body>
 </html>

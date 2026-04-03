@@ -7,12 +7,15 @@ function createWindow() {
     height: 650,
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
-      contextIsolation: true
+      contextIsolation: true,
+      webSecurity: false
     }
   });
 
-  win.loadFile('index.html');
-  // win.webContents.openDevTools();
+  win.webContents.session.clearCache().then(() => {
+    win.loadFile('index.html');
+  });
+  win.webContents.openDevTools();
 }
 
 app.whenReady().then(() => {
