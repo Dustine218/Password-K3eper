@@ -5,14 +5,69 @@
 <title>Key sentence</title>
 <link rel="stylesheet" href="/electron-app/Css/index.css">
 <style>
-body {
+.main {
     display: none;
+}
+.sidebar {
+    display: block;
+}
+#login-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #0D0F1A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+#login-box {
+    background: #1F2937;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(59,130,246,0.3);
+    text-align: center;
+}
+#login-box h2 {
+    color: #3B82F6;
+    margin-bottom: 20px;
+}
+#phrase-input {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #2D3748;
+    background: #111827;
+    color: #E5E7EB;
+    width: 200px;
+    margin-bottom: 20px;
+}
+#submit-btn {
+    background: linear-gradient(90deg, #3B82F6, #8B5CF6);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+#submit-btn:hover {
+    opacity: 0.9;
 }
 </style>
 </head>
 
 <body>
     
+
+<div id="login-overlay">
+    <div id="login-box">
+        <h2>Accès sécurisé</h2>
+        <input type="password" id="phrase-input" placeholder="Phrase secrète">
+        <br>
+        <button id="submit-btn">Valider</button>
+    </div>
+</div>
 
 <div class="sidebar">
     <h2>Hermes</h2>
@@ -40,8 +95,8 @@ body {
       
         <h2><center>Passphrase</center></h2>
         <br><br>
-        <h4>Qu'est-ce qu'une phrase de passe ?</h4>
-        <br><br>
+        <h3><b>Qu'est-ce qu'une phrase de passe ?</b></h3>
+        <br>
         <p>
             Une phrase de passe est une suite de mots plus longue qu'un mot de passe traditionnel, 
             utilisée pour sécuriser l'accès à des comptes ou systèmes informatiques. Contrairement 
@@ -62,15 +117,16 @@ body {
             à retenir et à gérer. Les phrases de passe apparaissent donc comme une solution plus 
             pratique et plus sûre, offrant une meilleure protection tout en restant faciles à mémoriser.
         </p>
-        <br><br>
-        <h4>Est ce que ma "passphrase" est forte ?</h4>
-        <br><br>
+        <br><br><br>
+        <h3><b>Est ce que ma passphrase est forte ?</b></h3>
+        <br>
         <p>
             Une phrase de passe forte repose principalement sur sa longueur, avec au moins 15 caractères pour mieux résister aux attaques par 
             force brute. Elle peut être renforcée par l'utilisation de majuscules, minuscules, chiffres et symboles, mais reste plus facile 
             à mémoriser qu'un mot de passe complexe, car elle est composée de mots ou d'une phrase simple. Ainsi, une phrase longue, légèrement 
             complexe et facile à retenir offre une meilleure sécurité.
         </p>
+        <br><br><br><br><br>
 
 
 
@@ -78,7 +134,6 @@ body {
             <div class="card">
 
                 <h2>Générateur de phrases de passe</h2>
-                <p>Générez des phrases robustes</p>
 
                 <label id="wordsLabel">10 mots</label>
                 <input type="range" min="3" max="15" value="10" class="slider" id="wordSlider">
@@ -95,7 +150,7 @@ body {
 
                 <label>Séparateurs</label>
 
-                <select id="separator">
+                <select id="separator">    
                     <option value="-">Tirets</option>
                     <option value=" ">Espaces</option>
                     <option value=".">Points</option>
@@ -114,7 +169,7 @@ body {
                 </div>
 
                 <button class="btn" onclick="generate()">
-                    Générer à nouveau
+                    Générer 
                 </button>
 
             </div>
@@ -125,6 +180,7 @@ body {
                 <h3>Niveau de sécurité</h3>
 
                 <div class="gauge">
+                    <div class="gauge-fill" id="gauge-fill"></div>
                     <div class="level" id="level">Fort</div>
                 </div>
 
